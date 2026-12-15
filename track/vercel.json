@@ -1,12 +1,15 @@
 {
-  "rewrites": [
-    {
-      "source": "/dashbboorrddx",
-      "destination": "/api/dashboard"
-    },
+  "redirects": [
     {
       "source": "/go/:slug",
-      "destination": "/api/go/:slug"
+      "destination": "https://mouw.wagyua53nak.shop/register?code=hhbbba",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/dashbboorddxx",
+      "destination": "/api/dashboard"
     }
   ],
   "functions": {
