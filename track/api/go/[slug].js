@@ -53,6 +53,7 @@ function getSourceUrlOverride(req) {
   try {
     const u = new URL(value);
     if (u.protocol !== "http:" && u.protocol !== "https:") return "";
+    u.hash = ""; // buang fragment #... agar tidak tersimpan/nyangkut
     return u.toString().slice(0, 2048);
   } catch {
     return "";
@@ -265,7 +266,23 @@ export default async function handler(req, res) {
 
     res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
     res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
-    return res.redirect(302, link.url);
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+
+    // Bersihkan hash yang ditempel browser dari URL asal (mis. #1%20CRAPTS...)
+    // Fragment tidak pernah dikirim ke server, jadi dibuang di sisi target + redirect via JS.
+    const target = String(link.url || "").replace(/#.*$/, "");
+    const safeAttr = target.replace(/"/g, "&quot;").replace(/</g, "\\u003c");
+    return res.status(200).send(`<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0;url=${safeAttr}">
+</head>
+<body>
+  <script>location.replace(${JSON.stringify(target)});</script>
+</body>
+</html>`);
   } catch (error) {
     console.error("tracking:", error);
     return res.status(503).send("Layanan tracking sedang tidak tersedia. Silakan coba lagi.");
