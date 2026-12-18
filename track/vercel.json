@@ -1,17 +1,14 @@
 {
-  "rewrites": [
+  "redirects": [
     {
-      "source": "/dashbboorrddx",
-      "destination": "/api/dashboard"
+      "source": "/go/:path*",
+      "destination": "https://gcrbet.vercel.app/jp/:path*",
+      "permanent": false
     },
     {
-      "source": "/go/:slug",
-      "destination": "/api/go/:slug"
+      "source": "/go",
+      "destination": "https://gcrbet.vercel.app/jp/",
+      "permanent": false
     }
-  ],
-  "functions": {
-    "api/dashboard.js": {
-      "includeFiles": "{private/dashboard.html,public/404.html}"
-    }
-  }
+  ]
 }
