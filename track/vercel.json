@@ -1,12 +1,20 @@
 {
+  "redirects": [
+    {
+      "source": "/go/gacorrr",
+      "destination": "https://nest.wagyua53nak.shop/register?code=okeokea",
+      "permanent": false
+    },
+    {
+      "source": "/go/:slug",
+      "destination": "https://mm789.rajawali365.cfd/register?code=hhbbba",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/dashbboorrddx",
       "destination": "/api/dashboard"
-    },
-    {
-      "source": "/go/:slug",
-      "destination": "/api/go/:slug"
     }
   ],
   "functions": {
